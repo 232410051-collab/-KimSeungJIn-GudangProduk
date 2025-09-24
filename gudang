@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaksi Penjualan</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #f0f2f5;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #34495e;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        input:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        .row {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 0 -10px;
+        }
+        .col {
+            flex: 1;
+            padding: 0 10px;
+            min-width: 200px;
+        }
+        button {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background-color: #27ae60;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #219653;
+            transform: translateY(-2px);
+        }
+        .btn-secondary {
+            background-color: #95a5a6;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background-color: #7f8c8d;
+        }
+        .btn-danger {
+            background-color: #e74c3c;
+            color: white;
+            padding: 8px 12px;
+            font-size: 14px;
+        }
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 25px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        th, td {
+            border: 1px solid #ecf0f1;
+            padding: 12px 15px;
+            text-align: left;
+        }
+        th {
+            background-color: #34495e;
+            color: white;
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        tr:hover {
+            background-color: #f1f2f6;
+        }
+        .total-section {
+            margin-top: 25px;
+            text-align: right;
+            font-size: 1.3em;
+            font-weight: bold;
+            padding: 15px;
+            background-color: #ecf0f1;
+            border-radius: 6px;
+        }
+        .action-buttons {
+            margin-top: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nama-pengembang {
+            display: inline-block;
+            margin-left: 15px;
+            font-weight: bold;
+            color: #2c3e50;
+            font-size: 16px;
+            padding: 10px 15px;
+            background-color: #e8f5e9;
+            border-radius: 4px;
+        }
+        .section-title {
+            font-size: 1.4em;
+            color: #2c3e50;
+            margin: 25px 0 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        .empty-message {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            font-style: italic;
+        }
+        .form-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .transaction-id {
+            font-weight: bold;
+            color: #3498db;
+            background-color: #e1f5fe;
+            padding: 8px 15px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-header">
+            <h1>Transaksi Penjualan</h1>
+            <div class="transaction-id">ID: TRX-<span id="transaction-id">001</span></div>
+        </div>
+        
+        <!-- Form Input Produk -->
+        <div class="row">
+            <div class="col">
+                <div class="form-group">
+                    <label for="produk">Nama Produk</label>
+                    <input type="text" id="produk" placeholder="Masukkan nama produk">
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-group">
+                    <label for="jumlah">Jumlah</label>
+                    <input type="number" id="jumlah" min="1" value="1">
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-group">
+                    <label for="harga">Harga (Rp)</label>
+                    <input type="number" id="harga" min="0" placeholder="Masukkan harga">
+                </div>
+            </div>
+            <div class="col">
+                <div class="form-group">
+                    <label for="tanggal">Tanggal Transaksi</label>
+                    <input type="date" id="tanggal">
+                </div>
+            </div>
+        </div>
+        
+        <button class="btn-primary" onclick="tambahItem()">Tambah Item</button>
+        
+        <!-- Detail Transaksi -->
+        <h2 class="section-title">Detail Transaksi</h2>
+        <table id="tabel-detail">
+            <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Produk</th>
+                    <th>Jumlah</th>
+                    <th>Harga (Rp)</th>
+                    <th>Subtotal (Rp)</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="6" class="empty-message">Belum ada item yang ditambahkan</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <!-- Total -->
+        <div class="total-section">
+            Total: <span id="total">Rp 0</span>
+        </div>
+        
+        <!-- Tombol Aksi -->
+        <div class="action-buttons">
+            <button class="btn-secondary" onclick="resetForm()">Batal</button>
+            <div>
+                <button class="btn-primary" onclick="simpanTransaksi()">Simpan Transaksi</button>
+                <span class="nama-pengembang">Nama Lengkap Anda</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Array untuk menyimpan item transaksi
+        let transaksiItems = [];
+        let transactionCounter = 1;
+        
+        // Fungsi untuk menghasilkan ID transaksi
+        function generateTransactionId() {
+            return transactionCounter.toString().padStart(3, '0');
+        }
+        
+        // Fungsi untuk menambahkan item ke transaksi
+        function tambahItem() {
+            const produkInput = document.getElementById('produk');
+            const jumlahInput = document.getElementById('jumlah');
+            const hargaInput = document.getElementById('harga');
+            
+            // Validasi input
+            if (!produkInput.value.trim()) {
+                alert('Nama produk harus diisi!');
+                produkInput.focus();
+                return;
+            }
+            
+            if (!jumlahInput.value || parseInt(jumlahInput.value) <= 0) {
+                alert('Jumlah harus lebih dari 0!');
+                jumlahInput.focus();
+                return;
+            }
+            
+            if (!hargaInput.value || parseInt(hargaInput.value) <= 0) {
+                alert('Harga harus lebih dari 0!');
+                hargaInput.focus();
+                return;
+            }
+            
+            const produkNama = produkInput.value.trim();
+            const harga = parseInt(hargaInput.value);
+            const jumlah = parseInt(jumlahInput.value);
+            const subtotal = harga * jumlah;
+            
+            // Tambahkan item ke array
+            transaksiItems.push({
+                id: Date.now(), // ID unik untuk setiap item
+                produkNama: produkNama,
+                harga: harga,
+                jumlah: jumlah,
+                subtotal: subtotal
+            });
+            
+            // Perbarui tampilan tabel
+            updateTabelDetail();
+            
+            // Reset form input
+            produkInput.value = '';
+            jumlahInput.value = 1;
+            hargaInput.value = '';
+            produkInput.focus();
+        }
+        
+        // Fungsi untuk memperbarui tampilan tabel detail
+        function updateTabelDetail() {
+            const tbody = document.querySelector('#tabel-detail tbody');
+            tbody.innerHTML = '';
+            
+            if (transaksiItems.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="empty-message">Belum ada item yang ditambahkan</td></tr>';
+                document.getElementById('total').textContent = 'Rp 0';
+                return;
+            }
+            
+            let total = 0;
+            
+            transaksiItems.forEach((item, index) => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td>${item.produkNama}</td>
+                    <td>${item.jumlah}</td>
+                    <td>${formatRupiah(item.harga)}</td>
+                    <td>${formatRupiah(item.subtotal)}</td>
+                    <td>
+                        <button class="btn-danger" onclick="hapusItem(${item.id})">Hapus</button>
+                    </td>
+                `;
+                
+                tbody.appendChild(row);
+                total += item.subtotal;
+            });
+            
+            // Perbarui total
+            document.getElementById('total').textContent = formatRupiah(total);
+        }
+        
+        // Fungsi untuk menghapus item dari transaksi
+        function hapusItem(itemId) {
+            transaksiItems = transaksiItems.filter(item => item.id !== itemId);
+            updateTabelDetail();
+        }
+        
+        // Fungsi untuk menyimpan transaksi ke database
+        function simpanTransaksi() {
+            if (transaksiItems.length === 0) {
+                alert('Tidak ada item dalam transaksi!');
+                return;
+            }
+            
+            const tanggalInput = document.getElementById('tanggal');
+            if (!tanggalInput.value) {
+                alert('Tanggal transaksi harus diisi!');
+                tanggalInput.focus();
+                return;
+            }
+            
+            // Simulasi penyimpanan data
+            const transaksiData = {
+                id: 'TRX-' + generateTransactionId(),
+                tanggal: tanggalInput.value,
+                items: transaksiItems,
+                total: transaksiItems.reduce((sum, item) => sum + item.subtotal, 0)
+            };
+            
+            // Tampilkan data yang akan disimpan (dalam implementasi nyata, ini akan dikirim ke server)
+            console.log('Data transaksi yang akan disimpan:', transaksiData);
+            
+            // Tampilkan pesan sukses
+            alert(`Transaksi ${transaksiData.id} berhasil disimpan!\nTotal: ${formatRupiah(transaksiData.total)}`);
+            
+            // Reset form setelah disimpan
+            resetForm();
+            
+            // Generate ID transaksi baru untuk transaksi berikutnya
+            transactionCounter++;
+            document.getElementById('transaction-id').textContent = generateTransactionId();
+        }
+        
+        // Fungsi untuk mereset form
+        function resetForm() {
+            transaksiItems = [];
+            updateTabelDetail();
+            document.getElementById('produk').value = '';
+            document.getElementById('jumlah').value = 1;
+            document.getElementById('harga').value = '';
+            document.getElementById('tanggal').valueAsDate = new Date();
+            document.getElementById('produk').focus();
+        }
+        
+        // Fungsi untuk memformat angka sebagai Rupiah
+        function formatRupiah(angka) {
+            return 'Rp ' + angka.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+        }
+        
+        // Inisialisasi saat halaman dimuat
+        window.onload = function() {
+            // Set tanggal default ke hari ini
+            document.getElementById('tanggal').valueAsDate = new Date();
+            document.getElementById('produk').focus();
+        };
+        
+        // Event listener untuk menambahkan item dengan menekan Enter
+        document.addEventListener('DOMContentLoaded', function() {
+            const inputs = document.querySelectorAll('#produk, #jumlah, #harga');
+            inputs.forEach(input => {
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        tambahItem();
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
