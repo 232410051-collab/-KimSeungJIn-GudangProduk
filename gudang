@@ -410,6 +410,12 @@
                 });
             });
         });
+<script>
+  // Ganti dengan key Supabase kamu
+  const SUPABASE_URL = "https://bznexkexmqmuvbiomsae.supabase.co";
+  const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ6bmV4a2V4bXFtdXZiaW9tc2FlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTc0NjM4OTcsImV4cCI6MjA3MzAzOTg5N30.obTUyuw4EIYoeX7KXEBmUQS1krePc-HS7luRHmBBmsw";
+  const { createClient } = supabase;
+  const db = createClient(SUPABASE_URL, SUPABASE_KEY);
     </script>
 </body>
 </html>
